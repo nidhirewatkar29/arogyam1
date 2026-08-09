@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arogyam - Smart Hospital System</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#0A6E4F;--pl:#12A374;--pd:#064033;
+  --acc:#F0A500;--acl:#FFD060;
+  --red:#D93025;--redl:#FEE8E6;
+  --gbg:#E8F5EE;--gm:#C3E6D0;
+  --bg:#F7FAF8;--sur:#FFFFFF;--s2:#F0F5F2;--bdr:#D4E6DB;
+  --tx:#0D1F17;--t2:#3D5A4A;--t3:#6B8876;
+  --r:16px;--rs:8px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:var(--p);border-radius:3px;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(247,250,248,0.96);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--bdr);
+  padding:0 24px;height:66px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.logo{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--p);cursor:pointer;}
+.logo span{color:var(--acc);}
+.navlinks{display:flex;gap:2px;align-items:center;flex-wrap:wrap;}
+.nl{padding:7px 12px;border-radius:var(--rs);font-size:13px;font-weight:500;color:var(--t2);cursor:pointer;border:none;background:none;font-family:'DM Sans',sans-serif;transition:.2s;}
+.nl:hover{background:var(--gbg);color:var(--p);}
+.langbar{display:flex;gap:4px;}
+.lb{padding:5px 9px;border-radius:6px;font-size:12px;font-weight:600;border:1.5px solid var(--bdr);background:var(--sur);color:var(--t2);cursor:pointer;transition:.2s;font-family:'DM Sans',sans-serif;}
+.lb.on{background:var(--p);color:#fff;border-color:var(--p);}
+.bp{padding:9px 18px;background:var(--p);color:#fff;border:none;border-radius:var(--rs);font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.2s;}
+.bp:hover{background:var(--pl);}
+.bo{padding:9px 18px;background:transparent;color:var(--p);border:2px solid var(--p);border-radius:var(--rs);font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.2s;}
+.bo:hover{background:var(--p);color:#fff;}
+.ba{padding:9px 18px;background:var(--acc);color:#fff;border:none;border-radius:var(--rs);font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.2s;}
+.be{padding:9px 18px;background:var(--red);color:#fff;border:none;border-radius:var(--rs);font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;animation:pred 2s infinite;}
+@keyframes pred{0%,100%{box-shadow:0 0 0 0 rgba(217,48,37,.4);}50%{box-shadow:0 0 0 8px rgba(217,48,37,0);}}
+
+/* PAGES */
+.pg{display:none;min-height:100vh;padding-top:66px;}
+.pg.on{display:block;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0A6E4F,#064033 50%,#0F5940);position:relative;overflow:hidden;}
+.hbg div{position:absolute;border-radius:50%;background:rgba(255,255,255,.05);}
+.hbg div:nth-child(1){width:500px;height:500px;top:-150px;right:-100px;}
+.hbg div:nth-child(2){width:300px;height:300px;bottom:-80px;left:-60px;}
+.hcnt{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:72px 24px 56px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+.hleft h1{font-family:'Playfair Display',serif;font-size:56px;font-weight:900;color:#fff;line-height:1.1;margin-bottom:16px;}
+.hleft h1 em{color:var(--acl);font-style:normal;}
+.hsub{font-size:16px;color:rgba(255,255,255,.82);line-height:1.7;margin-bottom:28px;}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap;}
+.hstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px;}
+.sc{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:var(--r);padding:16px;text-align:center;}
+.sn{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--acl);}
+.sl{font-size:11px;color:rgba(255,255,255,.7);margin-top:3px;}
+.hright{display:flex;flex-direction:column;gap:12px;}
+.qc{background:rgba(255,255,255,.97);border-radius:var(--r);padding:20px;box-shadow:0 8px 32px rgba(0,0,0,.2);animation:sup .6s ease both;}
+.qc:nth-child(2){animation-delay:.1s;}.qc:nth-child(3){animation-delay:.2s;}
+@keyframes sup{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.qct{font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;}
+.sr{display:flex;align-items:center;gap:7px;margin:5px 0;}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.dg{background:#22c55e;animation:dpulse 1.5s infinite;}
+.dy{background:#f59e0b;}.dr{background:#ef4444;}
+@keyframes dpulse{0%,100%{transform:scale(1);}50%{transform:scale(1.4);}}
+.stx{font-size:12px;color:var(--t2);}
+.sv{font-size:12px;font-weight:600;color:var(--tx);margin-left:auto;}
+.agr{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.ai{background:var(--gbg);border-radius:var(--rs);padding:10px;text-align:center;}
+.an{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:600;color:var(--p);}
+.al{font-size:10px;color:var(--t3);margin-top:2px;}
+
+/* SECTIONS */
+.sec{max-width:1200px;margin:0 auto;padding:56px 24px;}
+.stit{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--tx);margin-bottom:8px;}
+.ssub{font-size:14px;color:var(--t3);margin-bottom:32px;}
+
+/* FEATURE GRID */
+.fg3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.fc{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r);padding:24px;transition:.3s;cursor:pointer;}
+.fc:hover{border-color:var(--p);transform:translateY(-3px);box-shadow:0 4px 24px rgba(10,110,79,.1);}
+.fi{width:50px;height:50px;border-radius:12px;background:var(--gbg);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px;}
+.fc h3{font-size:15px;font-weight:600;margin-bottom:6px;}
+.fc p{font-size:13px;color:var(--t3);line-height:1.6;}
+
+/* DEPT GRID */
+.dg4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;}
+.dc{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r);padding:16px;text-align:center;cursor:pointer;transition:.3s;}
+.dc:hover{border-color:var(--p);background:var(--gbg);}
+.di{font-size:28px;margin-bottom:7px;}
+.dn{font-size:13px;font-weight:600;color:var(--tx);margin-bottom:2px;}
+.dc2{font-size:11px;color:var(--t3);}
+
+/* OVERLAY */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:.25s;}
+.ov.on{opacity:1;pointer-events:all;}
+.modal{background:var(--sur);border-radius:var(--r);width:min(95vw,580px);max-height:90vh;overflow-y:auto;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,.3);transform:translateY(20px);transition:.25s;}
+.ov.on .modal{transform:translateY(0);}
+.mhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.mt{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:var(--tx);}
+.cx{width:32px;height:32px;border-radius:50%;border:none;background:var(--s2);color:var(--t2);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;}
+.cx:hover{background:var(--redl);color:var(--red);}
+
+/* FORMS */
+.fg{margin-bottom:14px;}
+label{font-size:12px;font-weight:600;color:var(--t2);display:block;margin-bottom:4px;}
+input,select,textarea{width:100%;padding:10px 13px;border:1.5px solid var(--bdr);border-radius:var(--rs);font-size:13px;font-family:'DM Sans',sans-serif;color:var(--tx);background:var(--sur);transition:.2s;outline:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(10,110,79,.1);}
+textarea{resize:vertical;min-height:68px;}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.ro{border:1.5px solid var(--bdr);border-radius:var(--rs);padding:8px 6px;cursor:pointer;text-align:center;font-size:12px;font-weight:500;color:var(--t2);transition:.2s;user-select:none;}
+.ro:hover{border-color:var(--p);background:var(--gbg);}
+.ro.sel{border-color:var(--p);background:var(--gbg);color:var(--p);}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px;}
+.ts{border:1.5px solid var(--bdr);border-radius:var(--rs);padding:8px 4px;text-align:center;font-size:11px;font-weight:600;cursor:pointer;transition:.2s;color:var(--t2);font-family:'JetBrains Mono',monospace;user-select:none;}
+.ts:hover:not(.bk){border-color:var(--p);background:var(--gbg);}
+.ts.sel{border-color:var(--p);background:var(--p);color:#fff;}
+.ts.bk{background:var(--s2);color:var(--t3);cursor:not-allowed;opacity:.5;}
+
+/* STEPS */
+.steps{display:flex;margin-bottom:24px;border-radius:var(--rs);overflow:hidden;border:1px solid var(--bdr);}
+.step{flex:1;padding:9px 4px;text-align:center;font-size:11px;font-weight:600;color:var(--t3);background:var(--s2);transition:.3s;}
+.step.on{background:var(--p);color:#fff;}
+.step.dn{background:var(--gbg);color:var(--p);}
+.scon{display:none;}.scon.on{display:block;}
+
+/* CONFIRM CARD */
+.ccard{background:linear-gradient(135deg,var(--p),var(--pd));border-radius:var(--r);padding:26px;color:#fff;text-align:center;margin-bottom:18px;}
+.tdsp{background:rgba(255,255,255,.15);border-radius:var(--r);padding:16px;margin:16px 0;border:2px dashed rgba(255,255,255,.3);}
+.tlbl{font-size:9px;text-transform:uppercase;letter-spacing:1px;opacity:.8;margin-bottom:4px;}
+.tval{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;letter-spacing:2px;color:var(--acl);}
+.cgr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;text-align:left;}
+.cgi{background:rgba(255,255,255,.1);border-radius:var(--rs);padding:10px;}
+.cgil{font-size:9px;text-transform:uppercase;letter-spacing:.5px;opacity:.7;margin-bottom:2px;}
+.cgiv{font-size:13px;font-weight:600;}
+
+/* QUEUE */
+.qbox{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r);padding:20px;}
+.qpos{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.qnum{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--pl));display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:#fff;box-shadow:0 4px 20px rgba(10,110,79,.3);animation:qpulse 2s infinite;}
+@keyframes qpulse{0%,100%{box-shadow:0 4px 20px rgba(10,110,79,.3);}50%{box-shadow:0 4px 30px rgba(10,110,79,.5);}}
+.qi h3{font-size:18px;font-weight:700;color:var(--tx);}
+.qi p{font-size:13px;color:var(--t3);}
+.wt{background:var(--gbg);border-radius:var(--r);padding:16px;text-align:center;margin-bottom:12px;}
+.wtn{font-family:'JetBrains Mono',monospace;font-size:44px;font-weight:700;color:var(--p);line-height:1;}
+.wtl{font-size:12px;color:var(--t3);margin-top:3px;}
+.qb{margin:12px 0;}
+.qbt{background:var(--s2);height:7px;border-radius:4px;overflow:hidden;}
+.qbf{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--p),var(--pl));transition:width 1s;}
+
+/* DASHBOARD */
+.dg4s{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px;}
+.ds{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r);padding:16px;}
+.dsi{font-size:24px;margin-bottom:6px;}
+.dsn{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--p);}
+.dsl{font-size:11px;color:var(--t3);margin-top:1px;}
+.dsc{font-size:11px;color:#22c55e;font-weight:500;margin-top:2px;}
+.tc{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden;margin-bottom:16px;}
+.thd{padding:13px 16px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;}
+.tti{font-size:14px;font-weight:600;color:var(--tx);}
+table{width:100%;border-collapse:collapse;}
+th{padding:9px 14px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--t3);background:var(--s2);text-align:left;}
+td{padding:9px 14px;font-size:12px;color:var(--t2);border-bottom:1px solid var(--bdr);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--gbg);}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;}
+.bg{background:#dcfce7;color:#15803d;}
+.by{background:#fef9c3;color:#a16207;}
+.br{background:#fee2e2;color:#b91c1c;}
+.bb{background:#dbeafe;color:#1d4ed8;}
+
+/* CHATBOT */
+.cfab{position:fixed;bottom:26px;right:26px;z-index:900;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--pl));border:none;cursor:pointer;box-shadow:0 4px 24px rgba(10,110,79,.4);font-size:24px;display:flex;align-items:center;justify-content:center;transition:.3s;}
+.cfab:hover{transform:scale(1.1);}
+.cnd{position:absolute;top:3px;right:3px;width:11px;height:11px;background:var(--acc);border-radius:50%;border:2px solid var(--sur);}
+.cwin{position:fixed;bottom:92px;right:26px;z-index:900;width:330px;background:var(--sur);border-radius:var(--r);border:1px solid var(--bdr);box-shadow:0 24px 80px rgba(0,0,0,.2);display:flex;flex-direction:column;height:450px;transform:scale(.9) translateY(16px);opacity:0;pointer-events:none;transition:.3s;transform-origin:bottom right;}
+.cwin.on{transform:scale(1) translateY(0);opacity:1;pointer-events:all;}
+.chd{padding:13px 16px;background:linear-gradient(135deg,var(--p),var(--pd));border-radius:var(--r) var(--r) 0 0;display:flex;align-items:center;gap:10px;}
+.cav{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:17px;}
+.chi h4{font-size:14px;font-weight:600;color:#fff;}
+.chi p{font-size:10px;color:rgba(255,255,255,.7);}
+.chc{margin-left:auto;background:none;border:none;color:rgba(255,255,255,.7);font-size:18px;cursor:pointer;}
+.cmsg{flex:1;overflow-y:auto;padding:13px;display:flex;flex-direction:column;gap:9px;}
+.msg{max-width:83%;padding:9px 12px;border-radius:13px;font-size:12px;line-height:1.55;}
+.msg.bot{background:var(--gbg);color:var(--tx);border-radius:4px 13px 13px 13px;align-self:flex-start;}
+.msg.usr{background:var(--p);color:#fff;border-radius:13px 4px 13px 13px;align-self:flex-end;}
+.cqs{padding:6px 13px;display:flex;gap:6px;overflow-x:auto;border-top:1px solid var(--bdr);}
+.cqb{flex-shrink:0;padding:4px 9px;border:1.5px solid var(--bdr);border-radius:20px;font-size:11px;font-weight:500;color:var(--t2);cursor:pointer;background:var(--sur);white-space:nowrap;font-family:'DM Sans',sans-serif;transition:.2s;}
+.cqb:hover{border-color:var(--p);color:var(--p);}
+.cir{padding:9px 13px;border-top:1px solid var(--bdr);display:flex;gap:6px;}
+.cinp{flex:1;padding:9px 12px;border:1.5px solid var(--bdr);border-radius:20px;font-size:12px;outline:none;font-family:'DM Sans',sans-serif;}
+.cinp:focus{border-color:var(--p);}
+.csnd{width:34px;height:34px;background:var(--p);border:none;border-radius:50%;cursor:pointer;font-size:14px;color:#fff;}
+.tdots{display:flex;gap:4px;padding:10px 13px;align-items:center;}
+.tdots span{width:6px;height:6px;background:var(--t3);border-radius:50%;animation:typ 1.2s infinite;}
+.tdots span:nth-child(2){animation-delay:.2s;}
+.tdots span:nth-child(3){animation-delay:.4s;}
+@keyframes typ{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-5px);}}
+
+/* VOICE */
+.vbtn{width:44px;height:44px;border-radius:50%;border:none;background:var(--gbg);color:var(--p);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.3s;}
+.vbtn.lst{background:var(--red);color:#fff;animation:vp .8s ease-in-out infinite;}
+@keyframes vp{0%,100%{transform:scale(1);}50%{transform:scale(1.15);}}
+
+/* TOAST */
+.tcon{position:fixed;top:74px;right:14px;z-index:3000;display:flex;flex-direction:column;gap:6px;pointer-events:none;}
+.toast{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rs);padding:11px 14px;box-shadow:0 8px 32px rgba(0,0,0,.15);min-width:270px;max-width:340px;display:flex;align-items:flex-start;gap:9px;animation:ti .3s ease;pointer-events:all;}
+.toast.err{border-left:4px solid var(--red);}
+.toast.suc{border-left:4px solid #22c55e;}
+.toast.wrn{border-left:4px solid var(--acc);}
+.toast.inf{border-left:4px solid var(--p);}
+@keyframes ti{from{opacity:0;transform:translateX(30px);}to{opacity:1;transform:translateX(0);}}
+.tico{font-size:17px;flex-shrink:0;}
+.tbody h4{font-size:12px;font-weight:600;color:var(--tx);}
+.tbody p{font-size:11px;color:var(--t3);margin-top:1px;}
+
+/* AUTH */
+.awrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--pd),var(--p));padding:24px;}
+.acard{background:var(--sur);border-radius:var(--r);padding:40px;width:min(100%,440px);box-shadow:0 24px 80px rgba(0,0,0,.3);}
+.alogo{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;color:var(--p);text-align:center;margin-bottom:6px;}
+.alogo span{color:var(--acc);}
+.atabs{display:flex;border:1.5px solid var(--bdr);border-radius:var(--rs);overflow:hidden;margin-bottom:22px;}
+.atab{flex:1;padding:9px;text-align:center;font-size:13px;font-weight:600;cursor:pointer;border:none;background:var(--sur);color:var(--t3);font-family:'DM Sans',sans-serif;transition:.2s;}
+.atab.on{background:var(--p);color:#fff;}
+.dvdr{text-align:center;color:var(--t3);font-size:11px;margin:14px 0;position:relative;}
+.dvdr::before,.dvdr::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:var(--bdr);}
+.dvdr::before{left:0;}.dvdr::after{right:0;}
+
+/* PORTAL */
+.phd{background:linear-gradient(135deg,var(--p),var(--pd));padding:26px 24px;}
+.phd h2{font-family:'Playfair Display',serif;font-size:24px;color:#fff;}
+.phd p{color:rgba(255,255,255,.7);font-size:13px;margin-top:3px;}
+.tgl{position:relative;width:48px;height:25px;background:var(--bdr);border-radius:13px;cursor:pointer;border:none;transition:.3s;}
+.tgl.on{background:var(--p);}
+.tgl::after{content:'';position:absolute;width:19px;height:19px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.3s;box-shadow:0 2px 4px rgba(0,0,0,.2);}
+.tgl.on::after{transform:translateX(23px);}
+
+/* EMERGENCY */
+.ehd{background:linear-gradient(135deg,#D93025,#b71c1c);padding:32px 24px;text-align:center;color:#fff;border-radius:var(--r);margin-bottom:18px;animation:ep 2s infinite;}
+@keyframes ep{0%,100%{box-shadow:0 0 0 0 rgba(217,48,37,.3);}50%{box-shadow:0 0 0 16px rgba(217,48,37,0);}}
+
+/* AMBULANCE */
+.ambg{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+.ambc{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r);padding:16px;text-align:center;}
+.ambs{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;display:inline-block;margin-bottom:5px;}
+.ambs.av{background:#dcfce7;color:#15803d;}
+.ambs.dp{background:#fee2e2;color:#b91c1c;}
+.ambs.mt{background:#fef9c3;color:#a16207;}
+
+/* APPT CARD */
+.apcrd{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r);padding:18px;margin-bottom:12px;display:flex;gap:16px;align-items:flex-start;}
+.apdb{background:var(--p);border-radius:var(--rs);padding:10px;text-align:center;min-width:56px;color:#fff;flex-shrink:0;}
+.apdy{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;line-height:1;}
+.apmn{font-size:9px;text-transform:uppercase;letter-spacing:.5px;opacity:.8;}
+.aptk{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;background:var(--gbg);color:var(--p);padding:3px 9px;border-radius:20px;border:1px solid var(--gm);}
+
+/* INFOROW */
+.infr{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px solid var(--bdr);font-size:13px;}
+.infr:last-child{border-bottom:none;}
+.infl{font-weight:600;color:var(--t2);min-width:120px;flex-shrink:0;}
+.infv{color:var(--t3);}
+
+footer{background:var(--pd);color:rgba(255,255,255,.8);padding:32px 24px;text-align:center;font-size:12px;}
+.flogo{font-family:'Playfair Display',serif;font-size:22px;color:#fff;margin-bottom:9px;}
+.flogo span{color:var(--acl);}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;background:rgba(255,255,255,.15);color:#fff;border-radius:20px;font-size:11px;font-weight:600;}
+
+@media(max-width:900px){.hcnt{grid-template-columns:1fr;}.hright{display:none;}.fg3{grid-template-columns:1fr 1fr;}.dg4{grid-template-columns:repeat(2,1fr);}.dg4s{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.fg3{grid-template-columns:1fr;}.fr2{grid-template-columns:1fr;}.ambg{grid-template-columns:1fr 1fr;}.navlinks .nl{display:none;}.hleft h1{font-size:38px;}}
+</style>
+</head>
+<body>
+
+<div class="tcon" id="tcon"></div>
+
+<nav>
+  <div class="logo" id="navLogo">Arog<span>yam</span></div>
+  <div class="navlinks">
+    <button class="nl" id="navHome">Home</button>
+    <button class="nl" id="navBook">Book Appointment</button>
+    <button class="nl" id="navTrack">Track Queue</button>
+    <button class="nl" id="navRes">Availability</button>
+    <button class="nl" id="navAdmin">Admin</button>
+    <button class="nl" id="navDoc">Doctor</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:6px;">
+    <div class="langbar">
+      <button class="lb on" id="lbEn">EN</button>
+      <button class="lb" id="lbHi">हि</button>
+      <button class="lb" id="lbMr">म</button>
+    </div>
+    <button class="be" id="navEmrg">🚨 Emergency</button>
+    <button class="bp" id="loginBtn">Login</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="pg on" id="pgHome">
+  <div class="hero">
+    <div class="hbg"><div></div><div></div></div>
+    <div class="hcnt">
+      <div class="hleft">
+        <div class="tag" style="margin-bottom:16px;">🏥 Government Hospital System</div>
+        <h1 id="heroTitle">Smart Healthcare,<br><em>Zero Waiting.</em></h1>
+        <p class="hsub" id="heroSub">Book appointments, track your queue live, and get notified — all from your phone. Arogyam brings government hospitals into the digital age.</p>
+        <div class="hbtns">
+          <button class="ba" id="hBook">📅 Book Appointment</button>
+          <button class="be" id="hEmrg">🚨 Emergency Slot</button>
+          <button class="bo" style="color:#fff;border-color:rgba(255,255,255,.5);" id="hTrack">🔍 Track Queue</button>
+        </div>
+        <div class="hstats">
+          <div class="sc"><div class="sn" id="statPat">12,847</div><div class="sl">Patients Served</div></div>
+          <div class="sc"><div class="sn">47</div><div class="sl">Doctors Active</div></div>
+          <div class="sc"><div class="sn">3.2m</div><div class="sl">Avg Wait Time</div></div>
+        </div>
+      </div>
+      <div class="hright">
+        <div class="qc">
+          <div class="qct">Live Doctor Status</div>
+          <div class="sr"><div class="dot dg"></div><span class="stx">Dr. Rajesh Sharma — Cardiology</span><span class="sv">Available</span></div>
+          <div class="sr"><div class="dot dy"></div><span class="stx">Dr. Priya Nair — Neurology</span><span class="sv">In Session</span></div>
+          <div class="sr"><div class="dot dg"></div><span class="stx">Dr. Anil Kulkarni — Ortho</span><span class="sv">Available</span></div>
+          <div class="sr"><div class="dot dr"></div><span class="stx">Dr. Meena Joshi — ENT</span><span class="sv">Break 15m</span></div>
+        </div>
+        <div class="qc">
+          <div class="qct">Resource Availability</div>
+          <div class="agr">
+            <div class="ai"><div class="an">124</div><div class="al">Beds Free</div></div>
+            <div class="ai"><div class="an" style="color:#ef4444;">8</div><div class="al">ICU Beds</div></div>
+            <div class="ai"><div class="an">6</div><div class="al">Ambulances</div></div>
+            <div class="ai"><div class="an">47</div><div class="al">Doctors</div></div>
+          </div>
+        </div>
+        <div class="qc">
+          <div class="qct">Your Token</div>
+          <div id="heroTok">
+            <p style="font-size:12px;color:var(--t3);">Book an appointment to see your live token and queue position.</p>
+            <button class="bp" style="width:100%;margin-top:9px;" id="heroBookBtn">Book Now →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="stit">Everything You Need</div>
+    <div class="ssub">One platform. Every hospital service.</div>
+    <div class="fg3">
+      <div class="fc" id="fc1"><div class="fi">📅</div><h3>Online Appointment Booking</h3><p>Book by department, doctor, date and slot. Voice booking supported. Emergency slots 24/7.</p></div>
+      <div class="fc" id="fc2"><div class="fi">🏥</div><h3>Live Availability Tracking</h3><p>Real-time doctor, bed, and ambulance availability updated every 60 seconds.</p></div>
+      <div class="fc" id="fc3"><div class="fi">🤖</div><h3>AI Queue Prediction</h3><p>ML estimates your wait time based on live queue depth and average consultation time.</p></div>
+      <div class="fc"><div class="fi">📱</div><h3>SMS and Notifications</h3><p>Confirmation, 24hr reminder, queue updates, and doctor delay alerts in your language.</p></div>
+      <div class="fc" id="fc5"><div class="fi">📊</div><h3>Admin Dashboard</h3><p>Manage doctors, monitor live queues, handle resources, and view analytics.</p></div>
+      <div class="fc"><div class="fi">🎙️</div><h3>Voice Booking and AI Chatbot</h3><p>Book by voice. 24/7 AI assistant answers all hospital queries instantly.</p></div>
+    </div>
+  </div>
+  <div style="background:var(--s2);padding:1px 0;">
+    <div class="sec">
+      <div class="stit" id="deptTitle">Select Department</div>
+      <div class="ssub">Find the right specialist for your condition</div>
+      <div class="dg4">
+        <div class="dc dept-card" data-dept="General Medicine"><div class="di">🩺</div><div class="dn">General Medicine</div><div class="dc2">12 doctors · OPD open</div></div>
+        <div class="dc dept-card" data-dept="Cardiology"><div class="di">❤️</div><div class="dn">Cardiology</div><div class="dc2">5 doctors · Available</div></div>
+        <div class="dc dept-card" data-dept="Orthopaedics"><div class="di">🦴</div><div class="dn">Orthopaedics</div><div class="dc2">6 doctors · Available</div></div>
+        <div class="dc dept-card" data-dept="Paediatrics"><div class="di">👶</div><div class="dn">Paediatrics</div><div class="dc2">8 doctors · Open</div></div>
+        <div class="dc dept-card" data-dept="Gynaecology"><div class="di">🌸</div><div class="dn">Gynaecology</div><div class="dc2">4 doctors · Available</div></div>
+        <div class="dc dept-card" data-dept="Neurology"><div class="di">🧠</div><div class="dn">Neurology</div><div class="dc2">3 doctors · 1 busy</div></div>
+        <div class="dc dept-card" data-dept="ENT"><div class="di">👂</div><div class="dn">ENT</div><div class="dc2">4 doctors · On break</div></div>
+        <div class="dc dept-card" data-dept="Dermatology"><div class="di">🧴</div><div class="dn">Dermatology</div><div class="dc2">3 doctors · Available</div></div>
+        <div class="dc dept-card" data-dept="Ophthalmology"><div class="di">👁️</div><div class="dn">Ophthalmology</div><div class="dc2">2 doctors · Open</div></div>
+        <div class="dc dept-card" data-dept="Psychiatry"><div class="di">🧘</div><div class="dn">Psychiatry</div><div class="dc2">2 doctors · Available</div></div>
+        <div class="dc dept-card" data-dept="Dental"><div class="di">🦷</div><div class="dn">Dental</div><div class="dc2">4 doctors · Open</div></div>
+        <div class="dc" id="emrgCard" style="background:var(--redl);border-color:var(--red);"><div class="di">🚨</div><div class="dn" style="color:var(--red);">Emergency</div><div class="dc2">Priority · 24/7</div></div>
+      </div>
+    </div>
+  </div>
+  <footer><div class="flogo">Arog<span>yam</span></div><p>Smart Government Hospital Appointment and Queue Management System</p><p style="margin-top:6px;opacity:.5;">© 2025 Arogyam Team · Made with love for Public Healthcare</p></footer>
+</div>
+
+<!-- AUTH -->
+<div class="pg" id="pgAuth">
+  <div class="awrap">
+    <div class="acard">
+      <div class="alogo">Arog<span>yam</span></div>
+      <p style="text-align:center;color:var(--t3);margin-bottom:24px;font-size:13px;">Government Hospital Portal</p>
+      <div class="atabs">
+        <button class="atab on" id="tabLogin">Login</button>
+        <button class="atab" id="tabReg">Register</button>
+      </div>
+      <div id="loginForm">
+        <div class="fg"><label>Mobile Number or Email</label><input type="text" id="loginUser" placeholder="Enter mobile or email"></div>
+        <div class="fg"><label>Password</label><input type="password" id="loginPass" placeholder="Enter password"></div>
+        <button class="bp" style="width:100%;padding:12px;" id="doLoginBtn">Login to Arogyam</button>
+        <div class="dvdr">or login with OTP</div>
+        <button class="bo" style="width:100%;padding:11px;" id="otpBtn">📱 Get OTP on Mobile</button>
+        <div style="margin-top:14px;text-align:center;">
+          <p style="font-size:12px;color:var(--t3);margin-bottom:9px;">Quick login as:</p>
+          <div style="display:flex;gap:7px;justify-content:center;">
+            <button class="bo" style="padding:6px 13px;font-size:12px;" data-role="admin">Admin</button>
+            <button class="bo" style="padding:6px 13px;font-size:12px;" data-role="doctor">Doctor</button>
+            <button class="bo" style="padding:6px 13px;font-size:12px;" data-role="patient">Patient</button>
+          </div>
+        </div>
+      </div>
+      <div id="regForm" style="display:none;">
+        <div class="fr2">
+          <div class="fg"><label>Full Name</label><input type="text" placeholder="Full name"></div>
+          <div class="fg"><label>Mobile</label><input type="tel" placeholder="10-digit number"></div>
+        </div>
+        <div class="fr2">
+          <div class="fg"><label>Email</label><input type="email" placeholder="Email address"></div>
+          <div class="fg"><label>Date of Birth</label><input type="date"></div>
+        </div>
+        <div class="fg"><label>Gender</label>
+          <div class="rg">
+            <div class="ro sel" data-group="g1">Male</div>
+            <div class="ro" data-group="g1">Female</div>
+            <div class="ro" data-group="g1">Other</div>
+          </div>
+        </div>
+        <div class="fg"><label>Password</label><input type="password" placeholder="Create password"></div>
+        <div class="fg"><label>Preferred Language</label>
+          <div class="rg">
+            <div class="ro sel" data-group="lg">English</div>
+            <div class="ro" data-group="lg">Hindi</div>
+            <div class="ro" data-group="lg">Marathi</div>
+          </div>
+        </div>
+        <button class="bp" style="width:100%;padding:12px;" id="doRegBtn">Create Account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOK -->
+<div class="pg" id="pgBook">
+  <div class="sec" style="max-width:720px;">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+      <div>
+        <h2 class="stit" style="margin-bottom:3px;">Book Appointment</h2>
+        <p style="color:var(--t3);font-size:13px;">Fill in details. Takes about 2 minutes.</p>
+      </div>
+      <button class="vbtn" id="voiceBtn" title="Voice booking" style="margin-left:auto;">🎙️</button>
+    </div>
+    <div id="voiceStatus" style="display:none;background:var(--redl);border:1px solid var(--red);border-radius:var(--rs);padding:10px 13px;margin-bottom:12px;font-size:12px;color:var(--red);font-weight:600;">🎙️ Listening... Speak your health issue</div>
+    <div class="steps">
+      <div class="step on" id="step1">1. Dept</div>
+      <div class="step" id="step2">2. Doctor</div>
+      <div class="step" id="step3">3. Date/Slot</div>
+      <div class="step" id="step4">4. Details</div>
+      <div class="step" id="step5">5. Confirm</div>
+    </div>
+    <!-- SC1 -->
+    <div class="scon on" id="sc1">
+      <div class="fg">
+        <label>Select Department</label>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;" id="deptPicker">
+          <div class="ro book-dept" data-dept="General Medicine">🩺 General Med.</div>
+          <div class="ro book-dept" data-dept="Cardiology">❤️ Cardiology</div>
+          <div class="ro book-dept" data-dept="Orthopaedics">🦴 Orthopaedics</div>
+          <div class="ro book-dept" data-dept="Paediatrics">👶 Paediatrics</div>
+          <div class="ro book-dept" data-dept="Gynaecology">🌸 Gynaecology</div>
+          <div class="ro book-dept" data-dept="Neurology">🧠 Neurology</div>
+          <div class="ro book-dept" data-dept="ENT">👂 ENT</div>
+          <div class="ro book-dept" data-dept="Dermatology">🧴 Dermatology</div>
+          <div class="ro book-dept" data-dept="Ophthalmology">👁️ Ophthalmology</div>
+          <div class="ro book-dept" data-dept="Psychiatry">🧘 Psychiatry</div>
+          <div class="ro book-dept" data-dept="Dental">🦷 Dental</div>
+          <div class="ro" id="emrgBookBtn" style="background:var(--redl);border-color:var(--red);color:var(--red);">🚨 Emergency</div>
+        </div>
+      </div>
+      <div class="fg"><label>Describe your health issue (optional)</label><textarea id="healthIssue" placeholder="e.g. chest pain, breathing difficulty..."></textarea></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:14px;">
+        <button class="bp" id="next1Btn" disabled>Next: Choose Doctor →</button>
+      </div>
+    </div>
+    <!-- SC2 -->
+    <div class="scon" id="sc2">
+      <div class="fg"><label>Select Doctor</label><div id="docList" style="display:flex;flex-direction:column;gap:8px;"></div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;">
+        <button class="bo" id="back2Btn">← Back</button>
+        <button class="bp" id="next2Btn" disabled>Next: Date and Time →</button>
+      </div>
+    </div>
+    <!-- SC3 -->
+    <div class="scon" id="sc3">
+      <div class="fg"><label>Select Date</label><input type="date" id="apptDate"></div>
+      <div class="fg"><label>Available Time Slots</label><div class="sg" id="slotGrid"></div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;">
+        <button class="bo" id="back3Btn">← Back</button>
+        <button class="bp" id="next3Btn" disabled>Next: Your Details →</button>
+      </div>
+    </div>
+    <!-- SC4 -->
+    <div class="scon" id="sc4">
+      <div class="fr2">
+        <div class="fg"><label>Full Name</label><input type="text" id="ptName" placeholder="Full name"></div>
+        <div class="fg"><label>Age</label><input type="number" id="ptAge" placeholder="Age" min="0" max="120"></div>
+      </div>
+      <div class="fr2">
+        <div class="fg"><label>Mobile Number</label><input type="tel" id="ptMob" placeholder="10-digit number"></div>
+        <div class="fg"><label>Gender</label>
+          <div class="rg">
+            <div class="ro" data-group="gp">Male</div>
+            <div class="ro" data-group="gp">Female</div>
+            <div class="ro" data-group="gp">Other</div>
+          </div>
+        </div>
+      </div>
+      <div class="fg"><label>Symptoms / Reason for Visit</label><textarea id="ptSym" placeholder="Describe your symptoms..."></textarea></div>
+      <div class="fg"><label>Notification Preference</label>
+        <div class="rg">
+          <div class="ro sel" data-group="np">📱 SMS</div>
+          <div class="ro" data-group="np">📧 Email</div>
+          <div class="ro" data-group="np">🔔 Both</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;">
+        <button class="bo" id="back4Btn">← Back</button>
+        <button class="bp" id="next4Btn">Review and Confirm →</button>
+      </div>
+    </div>
+    <!-- SC5 -->
+    <div class="scon" id="sc5">
+      <div style="background:var(--s2);border-radius:var(--r);padding:18px;margin-bottom:16px;border:1px solid var(--bdr);">
+        <h3 style="font-size:14px;font-weight:600;margin-bottom:12px;">Appointment Summary</h3>
+        <div class="infr"><span class="infl">Department</span><span class="infv" id="sum1">—</span></div>
+        <div class="infr"><span class="infl">Doctor</span><span class="infv" id="sum2">—</span></div>
+        <div class="infr"><span class="infl">Date and Time</span><span class="infv" id="sum3">—</span></div>
+        <div class="infr"><span class="infl">Patient Name</span><span class="infv" id="sum4">—</span></div>
+        <div class="infr"><span class="infl">Mobile</span><span class="infv" id="sum5">—</span></div>
+        <div class="infr"><span class="infl">Symptoms</span><span class="infv" id="sum6">—</span></div>
+      </div>
+      <div style="background:var(--gbg);border:1px solid var(--gm);border-radius:var(--rs);padding:11px;margin-bottom:14px;font-size:12px;color:var(--p);">
+        By confirming, you agree to receive SMS and Email reminders for this appointment.
+      </div>
+      <div style="display:flex;justify-content:space-between;">
+        <button class="bo" id="back5Btn">← Edit Details</button>
+        <button class="bp" style="padding:11px 26px;" id="confirmBtn">✅ Confirm Appointment</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRACK -->
+<div class="pg" id="pgTrack">
+  <div class="sec" style="max-width:700px;">
+    <h2 class="stit">Track Your Queue</h2>
+    <p class="ssub">Enter your token number to see live queue status and wait time.</p>
+    <div style="display:flex;gap:9px;margin-bottom:26px;">
+      <input type="text" id="trackInput" placeholder="Enter Token e.g. OPD-CARD-0027" style="flex:1;">
+      <button class="bp" id="trackBtn">Track →</button>
+    </div>
+    <div id="trackResult" style="display:none;">
+      <div class="qbox">
+        <div class="qpos">
+          <div class="qnum" id="qNumEl">5</div>
+          <div class="qi">
+            <h3 id="qStatusEl">You are #5 in the queue</h3>
+            <p id="qDeptEl">Cardiology · Dr. Rajesh Sharma</p>
+            <p style="margin-top:3px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--p);" id="qTokEl">Token: OPD-CARD-0027</p>
+          </div>
+        </div>
+        <div class="wt"><div class="wtn" id="waitTimerEl">32:45</div><div class="wtl">Estimated time remaining</div></div>
+        <div class="qb">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t3);margin-bottom:5px;"><span>Queue Progress</span><span id="qProgEl">Position 5 of 24</span></div>
+          <div class="qbt"><div class="qbf" id="qBarEl" style="width:79%;"></div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:12px;">
+          <div style="text-align:center;background:var(--s2);border-radius:var(--rs);padding:9px;"><div style="font-size:10px;color:var(--t3);">Ahead of You</div><div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;" id="qAheadEl">4</div></div>
+          <div style="text-align:center;background:var(--s2);border-radius:var(--rs);padding:9px;"><div style="font-size:10px;color:var(--t3);">Avg Consult</div><div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;">6.5m</div></div>
+          <div style="text-align:center;background:var(--s2);border-radius:var(--rs);padding:9px;"><div style="font-size:10px;color:var(--t3);">Doctor Status</div><div style="font-size:13px;font-weight:700;color:#22c55e;">Active</div></div>
+        </div>
+        <div style="margin-top:12px;padding:10px;background:var(--gbg);border-radius:var(--rs);font-size:12px;color:var(--p);">You will receive an SMS when you are in the top 3 of the queue.</div>
+      </div>
+      <div style="margin-top:18px;">
+        <h3 style="font-size:14px;font-weight:600;margin-bottom:12px;">Appointment Details</h3>
+        <div class="apcrd">
+          <div class="apdb"><div class="apdy" id="trackDay">20</div><div class="apmn" id="trackMon">MAR</div></div>
+          <div>
+            <h3 style="font-size:14px;font-weight:600;color:var(--tx);margin-bottom:3px;" id="trackDoc">Dr. Rajesh Sharma</h3>
+            <p style="font-size:12px;color:var(--t3);margin-bottom:7px;">Cardiology · Room 204, Block B · 11:30 AM</p>
+            <div class="aptk" id="trackTok">OPD-CARD-0027</div>
+            <div style="margin-top:8px;display:flex;gap:6px;"><span class="badge bg">Confirmed</span><span class="badge bb">Slot #27</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESOURCES -->
+<div class="pg" id="pgRes">
+  <div class="sec">
+    <h2 class="stit">Hospital Availability</h2>
+    <p class="ssub">Live status of doctors, beds, and ambulances</p>
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;">👨‍⚕️ Doctor Availability</h3>
+    <div class="tc" style="margin-bottom:26px;">
+      <table>
+        <thead><tr><th>Doctor</th><th>Department</th><th>Status</th><th>Queue</th><th>Next Free</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Dr. Rajesh Sharma</strong></td><td>Cardiology</td><td><span class="badge bg">Available</span></td><td>4 patients</td><td>Now</td></tr>
+          <tr><td><strong>Dr. Priya Nair</strong></td><td>Neurology</td><td><span class="badge by">In Session</span></td><td>8 patients</td><td>~7 min</td></tr>
+          <tr><td><strong>Dr. Anil Kulkarni</strong></td><td>Orthopaedics</td><td><span class="badge bg">Available</span></td><td>2 patients</td><td>Now</td></tr>
+          <tr><td><strong>Dr. Meena Joshi</strong></td><td>ENT</td><td><span class="badge by">On Break</span></td><td>0 patients</td><td>15 min</td></tr>
+          <tr><td><strong>Dr. Sunil Patil</strong></td><td>General Medicine</td><td><span class="badge bg">Available</span></td><td>11 patients</td><td>Now</td></tr>
+          <tr><td><strong>Dr. Kavita Shah</strong></td><td>Paediatrics</td><td><span class="badge bg">Available</span></td><td>6 patients</td><td>Now</td></tr>
+          <tr><td><strong>Dr. Ravi Kumar</strong></td><td>Psychiatry</td><td><span class="badge br">Unavailable</span></td><td>—</td><td>Tomorrow</td></tr>
+          <tr><td><strong>Dr. Ananya Desai</strong></td><td>Dermatology</td><td><span class="badge bg">Available</span></td><td>3 patients</td><td>Now</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;">🛏️ Bed Availability</h3>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:26px;">
+      <div class="ds"><div class="dsi">🏥</div><div class="dsn">124</div><div class="dsl">General Ward (Free)</div><div style="height:4px;border-radius:2px;background:#dcfce7;margin-top:6px;"><div style="width:62%;height:100%;background:#22c55e;border-radius:2px;"></div></div></div>
+      <div class="ds"><div class="dsi">❤️‍🔥</div><div class="dsn" style="color:#ef4444;">8</div><div class="dsl">ICU (Free of 40)</div><div style="height:4px;border-radius:2px;background:#fee2e2;margin-top:6px;"><div style="width:20%;height:100%;background:#ef4444;border-radius:2px;"></div></div></div>
+      <div class="ds"><div class="dsi">👶</div><div class="dsn" style="color:var(--acc);">12</div><div class="dsl">NICU (Free of 20)</div><div style="height:4px;border-radius:2px;background:#fef9c3;margin-top:6px;"><div style="width:40%;height:100%;background:var(--acc);border-radius:2px;"></div></div></div>
+      <div class="ds"><div class="dsi">🏠</div><div class="dsn">34</div><div class="dsl">Private Rooms (Free)</div><div style="height:4px;border-radius:2px;background:#dcfce7;margin-top:6px;"><div style="width:56%;height:100%;background:#22c55e;border-radius:2px;"></div></div></div>
+      <div class="ds"><div class="dsi">⚡</div><div class="dsn" style="color:#ef4444;">3</div><div class="dsl">Emergency Beds (Free)</div><div style="height:4px;border-radius:2px;background:#fee2e2;margin-top:6px;"><div style="width:15%;height:100%;background:#ef4444;border-radius:2px;"></div></div></div>
+      <div class="ds"><div class="dsi">🩺</div><div class="dsn">20</div><div class="dsl">HDU (Free of 30)</div><div style="height:4px;border-radius:2px;background:#dbeafe;margin-top:6px;"><div style="width:66%;height:100%;background:#3b82f6;border-radius:2px;"></div></div></div>
+    </div>
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;">🚑 Ambulance Fleet</h3>
+    <div class="ambg">
+      <div class="ambc"><div style="font-size:32px;margin-bottom:6px;">🚑</div><div class="ambs av">Available</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t3);">MH-ARG-01 · BLS Unit</div><button class="bp" style="margin-top:9px;width:100%;font-size:11px;padding:6px;" data-amb="MH-ARG-01">Request</button></div>
+      <div class="ambc"><div style="font-size:32px;margin-bottom:6px;">🚑</div><div class="ambs dp">Dispatched</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t3);">MH-ARG-02 · ALS Unit</div><button class="bo" style="margin-top:9px;width:100%;font-size:11px;padding:6px;" disabled>On Route</button></div>
+      <div class="ambc"><div style="font-size:32px;margin-bottom:6px;">🚑</div><div class="ambs av">Available</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t3);">MH-ARG-03 · BLS Unit</div><button class="bp" style="margin-top:9px;width:100%;font-size:11px;padding:6px;" data-amb="MH-ARG-03">Request</button></div>
+      <div class="ambc"><div style="font-size:32px;margin-bottom:6px;">🚑</div><div class="ambs mt">Maintenance</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t3);">MH-ARG-04 · ICU Mobile</div><button class="bo" style="margin-top:9px;width:100%;font-size:11px;padding:6px;" disabled>Unavailable</button></div>
+      <div class="ambc"><div style="font-size:32px;margin-bottom:6px;">🚑</div><div class="ambs av">Available</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t3);">MH-ARG-05 · BLS Unit</div><button class="bp" style="margin-top:9px;width:100%;font-size:11px;padding:6px;" data-amb="MH-ARG-05">Request</button></div>
+      <div class="ambc"><div style="font-size:32px;margin-bottom:6px;">🚑</div><div class="ambs dp">Dispatched</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t3);">MH-ARG-06 · ALS Unit</div><button class="bo" style="margin-top:9px;width:100%;font-size:11px;padding:6px;" disabled>On Route</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div class="pg" id="pgAdmin">
+  <div style="background:linear-gradient(135deg,var(--p),var(--pd));padding:24px;">
+    <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <div><h2 style="font-family:'Playfair Display',serif;font-size:24px;color:#fff;">Admin Dashboard</h2><p style="color:rgba(255,255,255,.7);font-size:12px;" id="adminDate">Loading...</p></div>
+      <div style="display:flex;gap:7px;"><button class="bo" style="color:#fff;border-color:rgba(255,255,255,.4);font-size:12px;" id="broadcastBtn">📢 Broadcast</button><button class="ba" style="font-size:12px;" id="adminHomeBtn">← Portal</button></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="dg4s">
+      <div class="ds"><div class="dsi">📅</div><div class="dsn" id="admCount">247</div><div class="dsl">Appointments Today</div><div class="dsc">↑ 12% vs yesterday</div></div>
+      <div class="ds"><div class="dsi">⏳</div><div class="dsn">89</div><div class="dsl">Active in Queue</div><div class="dsc">↓ 5 in last hour</div></div>
+      <div class="ds"><div class="dsi">👨‍⚕️</div><div class="dsn">47</div><div class="dsl">Doctors On Duty</div><div class="dsc">3 on break</div></div>
+      <div class="ds"><div class="dsi">🛏️</div><div class="dsn">124</div><div class="dsl">Beds Available</div><div class="dsc">↑ 8 since morning</div></div>
+    </div>
+    <div class="tc">
+      <div class="thd"><span class="tti">🔴 Live Queue Monitor</span><span class="badge bg" style="font-size:10px;">Live</span></div>
+      <table>
+        <thead><tr><th>Token</th><th>Patient</th><th>Department</th><th>Doctor</th><th>Wait</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td style="font-family:'JetBrains Mono',monospace;font-size:11px;">OPD-GEN-0001</td><td>Ramesh Patil</td><td>General Medicine</td><td>Dr. Sunil Patil</td><td>0m</td><td><span class="badge bg">In Room</span></td><td><button class="bp" style="font-size:10px;padding:3px 8px;" data-call="Ramesh Patil">Call</button></td></tr>
+          <tr><td style="font-family:'JetBrains Mono',monospace;font-size:11px;">OPD-CARD-0027</td><td>Sanjay Mehta</td><td>Cardiology</td><td>Dr. Rajesh Sharma</td><td>32m</td><td><span class="badge bb">Waiting</span></td><td><button class="bp" style="font-size:10px;padding:3px 8px;" data-call="Sanjay Mehta">Call</button></td></tr>
+          <tr><td style="font-family:'JetBrains Mono',monospace;font-size:11px;">EMRG-0007</td><td>Arjun Singh</td><td>Emergency</td><td>On-Call</td><td>0m</td><td><span class="badge br">Emergency</span></td><td><button style="font-size:10px;padding:3px 8px;background:var(--red);border:none;color:#fff;border-radius:5px;cursor:pointer;" id="emrgAlertBtn">Alert</button></td></tr>
+          <tr><td style="font-family:'JetBrains Mono',monospace;font-size:11px;">OPD-ORTH-0012</td><td>Sunita Rao</td><td>Orthopaedics</td><td>Dr. Anil Kulkarni</td><td>8m</td><td><span class="badge by">Next</span></td><td><button class="bp" style="font-size:10px;padding:3px 8px;" data-call="Sunita Rao">Call</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tc">
+      <div class="thd"><span class="tti">📅 Today's Appointments</span>
+        <div style="display:flex;gap:6px;"><input type="text" id="apptSearch" placeholder="Search..." style="padding:5px 9px;width:160px;font-size:12px;"><button class="bo" style="padding:5px 11px;font-size:11px;" id="exportBtn">Export CSV</button></div>
+      </div>
+      <table><thead><tr><th>Token</th><th>Patient</th><th>Department</th><th>Doctor</th><th>Time</th><th>Status</th></tr></thead>
+        <tbody id="apptTableBody">
+          <tr><td style="font-family:'JetBrains Mono',monospace;font-size:11px;">OPD-GEN-0001</td><td>Ramesh Patil, 42M</td><td>General Medicine</td><td>Dr. Sunil Patil</td><td>9:00 AM</td><td><span class="badge bg">Completed</span></td></tr>
+          <tr><td style="font-family:'JetBrains Mono',monospace;font-size:11px;">OPD-CARD-0027</td><td>Sanjay Mehta, 58M</td><td>Cardiology</td><td>Dr. Rajesh Sharma</td><td>11:30 AM</td><td><span class="badge bb">Confirmed</span></td></tr>
+          <tr><td style="font-family:'JetBrains Mono',monospace;font-size:11px;">EMRG-0007</td><td>Arjun Singh, 35M</td><td>Emergency</td><td>On-Call</td><td>ASAP</td><td><span class="badge br">Emergency</span></td></tr>
+          <tr><td style="font-family:'JetBrains Mono',monospace;font-size:11px;">FUP-DR05-0023</td><td>Kavita Sharma, 28F</td><td>Gynaecology</td><td>Dr. Kavita Shah</td><td>2:00 PM</td><td><span class="badge bb">Confirmed</span></td></tr>
+          <tr><td style="font-family:'JetBrains Mono',monospace;font-size:11px;">OPD-DERM-0004</td><td>Pooja Iyer, 22F</td><td>Dermatology</td><td>Dr. Ananya Desai</td><td>3:30 PM</td><td><span class="badge by">Pending</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- DOCTOR -->
+<div class="pg" id="pgDoctor">
+  <div class="phd"><div style="max-width:1200px;margin:0 auto;"><h2>Doctor Portal</h2><p>Welcome, Dr. Rajesh Sharma · Cardiology</p></div></div>
+  <div class="sec">
+    <div style="display:grid;grid-template-columns:270px 1fr;gap:18px;align-items:start;">
+      <div>
+        <div style="background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r);padding:18px;">
+          <h3 style="font-size:13px;font-weight:600;margin-bottom:16px;">Schedule Settings</h3>
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:14px;">
+            <button class="tgl on" id="avToggle"></button>
+            <span style="font-size:13px;font-weight:500;color:var(--t2);" id="avLabel">Currently Available</span>
+          </div>
+          <div class="fg"><label>Work Start</label><input type="time" value="09:00"></div>
+          <div class="fg"><label>Work End</label><input type="time" value="17:00"></div>
+          <div class="fg"><label>Break Start</label><input type="time" value="13:00"></div>
+          <div class="fg"><label>Break End</label><input type="time" value="14:00"></div>
+          <div class="fg"><label>Max Patients/Hour</label><input type="number" value="10" min="1" max="20"></div>
+          <div class="fg"><label>Avg Consult (min)</label><input type="number" value="6" min="1" max="60"></div>
+          <button class="bp" style="width:100%;" id="saveSchedBtn">Save Settings</button>
+        </div>
+      </div>
+      <div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:16px;">
+          <div class="ds"><div class="dsi">⏳</div><div class="dsn">8</div><div class="dsl">In My Queue</div></div>
+          <div class="ds"><div class="dsi">✅</div><div class="dsn">14</div><div class="dsl">Seen Today</div></div>
+          <div class="ds"><div class="dsi">⏱️</div><div class="dsn">6.2m</div><div class="dsl">Avg Consult</div></div>
+        </div>
+        <div class="tc">
+          <div class="thd"><span class="tti">Today's Patient List</span></div>
+          <table><thead><tr><th>Token</th><th>Patient</th><th>Age</th><th>Time</th><th>Symptoms</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td style="font-family:'JetBrains Mono',monospace;font-size:11px;">OPD-CARD-0025</td><td>Mohan Verma</td><td>62M</td><td>11:00</td><td>Chest pain</td><td><span class="badge bg">Done</span></td><td>—</td></tr>
+              <tr><td style="font-family:'JetBrains Mono',monospace;font-size:11px;">OPD-CARD-0026</td><td>Aisha Khan</td><td>45F</td><td>11:15</td><td>Palpitations</td><td><span class="badge by">In Room</span></td><td><button class="bo" style="font-size:10px;padding:3px 8px;" id="doneBtn">Done</button></td></tr>
+              <tr><td style="font-family:'JetBrains Mono',monospace;font-size:11px;">OPD-CARD-0027</td><td>Sanjay Mehta</td><td>58M</td><td>11:30</td><td>Follow-up</td><td><span class="badge bb">Waiting</span></td><td><button class="bp" style="font-size:10px;padding:3px 8px;" id="callNextBtn">Call</button></td></tr>
+              <tr><td style="font-family:'JetBrains Mono',monospace;font-size:11px;">OPD-CARD-0028</td><td>Sunita Rao</td><td>50F</td><td>11:45</td><td>BP checkup</td><td><span class="badge bb">Waiting</span></td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EMERGENCY OVERLAY -->
+<div class="ov" id="emrgOv">
+  <div class="modal">
+    <div class="mhd"><span class="mt" style="color:var(--red);">🚨 Emergency Slot Booking</span><button class="cx" id="closeEmrg">✕</button></div>
+    <div class="ehd">
+      <div style="font-size:52px;margin-bottom:9px;">🚨</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:26px;margin-bottom:6px;">Emergency Medical Assistance</h2>
+      <p style="opacity:.9;font-size:14px;">Priority slot · Immediate attention guaranteed</p>
+    </div>
+    <div class="fg"><label>Patient Name</label><input type="text" id="emName" placeholder="Patient full name"></div>
+    <div class="fr2">
+      <div class="fg"><label>Mobile Number</label><input type="tel" id="emMob" placeholder="10-digit number"></div>
+      <div class="fg"><label>Age</label><input type="number" id="emAge" placeholder="Age" min="0"></div>
+    </div>
+    <div class="fg"><label>Emergency Type</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+        <div class="ro" data-group="et">🫀 Cardiac Emergency</div>
+        <div class="ro" data-group="et">🧠 Neurological</div>
+        <div class="ro" data-group="et">🤕 Trauma / Accident</div>
+        <div class="ro" data-group="et">🫁 Breathing Difficulty</div>
+        <div class="ro" data-group="et">🤰 Obstetric Emergency</div>
+        <div class="ro" data-group="et">⚡ Other Critical</div>
+      </div>
+    </div>
+    <div class="fg"><label>Brief Description</label><textarea id="emDesc" placeholder="Describe the emergency briefly..."></textarea></div>
+    <div style="display:flex;align-items:center;gap:9px;margin-bottom:13px;padding:10px;background:var(--redl);border-radius:var(--rs);">
+      <input type="checkbox" id="emAmb" style="width:auto;"><label for="emAmb" style="margin:0;font-size:12px;color:var(--red);">🚑 Also request ambulance dispatch</label>
+    </div>
+    <button class="be" style="width:100%;padding:13px;font-size:15px;" id="bookEmrgBtn">🚨 Book Emergency Slot Now</button>
+  </div>
+</div>
+
+<!-- CONFIRM OVERLAY -->
+<div class="ov" id="confirmOv">
+  <div class="modal">
+    <div class="mhd"><span class="mt">Appointment Confirmed!</span><button class="cx" id="closeConfirm">✕</button></div>
+    <div class="ccard">
+      <div style="font-size:40px;margin-bottom:9px;">✅</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:20px;">Booking Successful!</h2>
+      <p style="opacity:.8;margin-top:5px;font-size:12px;">Confirmation SMS sent to your mobile number.</p>
+      <div class="tdsp"><div class="tlbl">TOKEN NUMBER</div><div class="tval" id="cfmToken">OPD-CARD-0027</div></div>
+      <div class="cgr" id="cfmDetails"></div>
+    </div>
+    <div style="background:var(--gbg);border-radius:var(--rs);padding:11px;font-size:12px;color:var(--p);margin-bottom:11px;">📱 SMS sent · 24hr reminder scheduled · Queue updates enabled</div>
+    <div id="smsPreview" style="background:var(--s2);border-radius:var(--rs);padding:11px;font-size:11px;color:var(--t3);margin-bottom:13px;font-family:'JetBrains Mono',monospace;line-height:1.8;"></div>
+    <div style="display:flex;gap:9px;">
+      <button class="bo" style="flex:1;" id="cfmTrackBtn">📍 Track Queue</button>
+      <button class="bp" style="flex:1;" id="cfmHomeBtn">🏠 Home</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHATBOT -->
+<button class="cfab" id="chatFab">🤖<div class="cnd"></div></button>
+<div class="cwin" id="chatWin">
+  <div class="chd">
+    <div class="cav">🤖</div>
+    <div class="chi"><h4>Arogyam AI Assistant</h4><p>Online · Replies instantly</p></div>
+    <button class="chc" id="chatClose">✕</button>
+  </div>
+  <div class="cmsg" id="chatMsgs"></div>
+  <div class="cqs" id="chatQuick">
+    <button class="cqb" data-q="Book appointment">📅 Book</button>
+    <button class="cqb" data-q="Doctor availability">👨‍⚕️ Doctors</button>
+    <button class="cqb" data-q="Track my token">🔍 Track</button>
+    <button class="cqb" data-q="OPD timings">🕐 Hours</button>
+    <button class="cqb" data-q="Emergency help">🚨 Emergency</button>
+  </div>
+  <div class="cir">
+    <input class="cinp" id="chatInput" placeholder="Ask anything about the hospital...">
+    <button class="csnd" id="chatSend">➤</button>
+  </div>
+</div>
+
+<script>
+(function() {
+'use strict';
+
+// ── STATE ──
+var S = {
+  lang: 'en',
+  step: 1,
+  dept: '',
+  doc: '',
+  slot: '',
+  date: '',
+  tokCounter: 26,
+  chatOpen: false,
+  voiceLis: false,
+  waitSec: 1965,
+  timerInt: null
+};
+
+var DOCTORS = {
+  'General Medicine': ['Dr. Sunil Patil','Dr. Rekha Gupta','Dr. Anand Rao'],
+  'Cardiology': ['Dr. Rajesh Sharma','Dr. Priya Menon','Dr. Vikram Desai'],
+  'Orthopaedics': ['Dr. Anil Kulkarni','Dr. Seema Jain'],
+  'Paediatrics': ['Dr. Kavita Shah','Dr. Riya Patel'],
+  'Gynaecology': ['Dr. Sunita Iyer','Dr. Meghna Sinha'],
+  'Neurology': ['Dr. Priya Nair','Dr. Arjun Reddy'],
+  'ENT': ['Dr. Meena Joshi','Dr. Farhan Ali'],
+  'Dermatology': ['Dr. Ananya Desai'],
+  'Ophthalmology': ['Dr. Rohit Kapoor'],
+  'Psychiatry': ['Dr. Ravi Kumar'],
+  'Dental': ['Dr. Nisha Rao','Dr. Tarun Singh'],
+  'Emergency': ['On-Call Emergency Doctor']
+};
+
+var ALL_SLOTS = ['09:00','09:15','09:30','09:45','10:00','10:15','10:30','10:45',
+                 '11:00','11:15','11:30','11:45','14:00','14:15','14:30','14:45',
+                 '15:00','15:15','15:30','15:45'];
+var BKD_SLOTS = ['09:15','10:00','10:45','11:00','14:15','14:45'];
+
+// ── TOAST ──
+function toast(title, msg, icon, type) {
+  icon = icon || '🔔'; type = type || 'inf';
+  var c = document.getElementById('tcon');
+  var t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.innerHTML = '<div class="tico">' + icon + '</div><div class="tbody"><h4>' + title + '</h4><p>' + msg + '</p></div>';
+  c.appendChild(t);
+  setTimeout(function() {
+    t.style.transition = '.3s'; t.style.opacity = '0'; t.style.transform = 'translateX(30px)';
+    setTimeout(function() { if (t.parentNode) t.parentNode.removeChild(t); }, 320);
+  }, 4200);
+}
+
+// ── PAGE NAV ──
+function showPage(id) {
+  var pages = document.querySelectorAll('.pg');
+  for (var i = 0; i < pages.length; i++) pages[i].classList.remove('on');
+  var el = document.getElementById('pg' + id);
+  if (el) { el.classList.add('on'); window.scrollTo(0, 0); }
+  if (id === 'Admin') {
+    var d = document.getElementById('adminDate');
+    if (d) d.textContent = new Date().toLocaleDateString('en-IN', {weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  }
+  if (id === 'Track') startTimer();
+}
+
+// ── RADIO GROUPS ──
+function setupRadioGroup(group) {
+  var items = document.querySelectorAll('[data-group="' + group + '"]');
+  for (var i = 0; i < items.length; i++) {
+    items[i].addEventListener('click', function() {
+      var g = this.getAttribute('data-group');
+      var all = document.querySelectorAll('[data-group="' + g + '"]');
+      for (var j = 0; j < all.length; j++) all[j].classList.remove('sel');
+      this.classList.add('sel');
+    });
+  }
+}
+
+// ── LANGUAGE ──
+var LANGS = {
+  en: { heroTitle: 'Smart Healthcare,<br><em>Zero Waiting.</em>', heroSub: 'Book appointments, track your queue live, and get notified — all from your phone.', deptTitle: 'Select Department' },
+  hi: { heroTitle: 'स्मार्ट स्वास्थ्य,<br><em>शून्य प्रतीक्षा।</em>', heroSub: 'अपॉइंटमेंट बुक करें, कतार ट्रैक करें और सूचनाएं पाएं।', deptTitle: 'विभाग चुनें' },
+  mr: { heroTitle: 'स्मार्ट आरोग्य,<br><em>शून्य प्रतीक्षा।</em>', heroSub: 'अपॉइंटमेंट बुक करा, रांग ट्रॅक करा आणि सूचना मिळवा।', deptTitle: 'विभाग निवडा' }
+};
+
+function setLang(l) {
+  S.lang = l;
+  document.querySelectorAll('.lb').forEach(function(b) { b.classList.remove('on'); });
+  document.getElementById('lb' + l.charAt(0).toUpperCase() + l.slice(1)).classList.add('on');
+  var t = LANGS[l];
+  var ht = document.getElementById('heroTitle');
+  var hs = document.getElementById('heroSub');
+  var dt = document.getElementById('deptTitle');
+  if (ht) ht.innerHTML = t.heroTitle;
+  if (hs) hs.textContent = t.heroSub;
+  if (dt) dt.textContent = t.deptTitle;
+}
+
+// ── AUTH ──
+function setupAuth() {
+  document.getElementById('tabLogin').addEventListener('click', function() {
+    document.getElementById('tabLogin').classList.add('on'); document.getElementById('tabReg').classList.remove('on');
+    document.getElementById('loginForm').style.display = ''; document.getElementById('regForm').style.display = 'none';
+  });
+  document.getElementById('tabReg').addEventListener('click', function() {
+    document.getElementById('tabReg').classList.add('on'); document.getElementById('tabLogin').classList.remove('on');
+    document.getElementById('regForm').style.display = ''; document.getElementById('loginForm').style.display = 'none';
+  });
+  document.getElementById('doLoginBtn').addEventListener('click', function() {
+    toast('Login successful', 'Welcome back to Arogyam!', '✅', 'suc');
+    document.getElementById('loginBtn').textContent = 'My Account';
+    showPage('Home');
+  });
+  document.getElementById('otpBtn').addEventListener('click', function() {
+    toast('OTP Sent', 'OTP sent to your registered mobile', '📱', 'suc');
+    setTimeout(function() { toast('Login successful', 'Welcome back!', '✅', 'suc'); document.getElementById('loginBtn').textContent = 'My Account'; showPage('Home'); }, 1800);
+  });
+  document.getElementById('doRegBtn').addEventListener('click', function() {
+    toast('Account created!', 'Please verify your mobile via OTP', '✅', 'suc');
+    document.getElementById('tabLogin').click();
+  });
+  var roleBtns = document.querySelectorAll('[data-role]');
+  roleBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var role = this.getAttribute('data-role');
+      toast('Logged in as ' + role, 'Welcome to Arogyam ' + role + ' portal', '✅', 'suc');
+      document.getElementById('loginBtn').textContent = role.charAt(0).toUpperCase() + role.slice(1);
+      if (role === 'admin') showPage('Admin');
+      else if (role === 'doctor') showPage('Doctor');
+      else showPage('Home');
+    });
+  });
+}
+
+// ── BOOKING ──
+function goStep(n) {
+  S.step = n;
+  for (var i = 1; i <= 5; i++) {
+    var s = document.getElementById('step' + i);
+    var sc = document.getElementById('sc' + i);
+    if (!s || !sc) continue;
+    s.classList.toggle('on', i === n);
+    s.classList.toggle('dn', i < n);
+    sc.classList.toggle('on', i === n);
+  }
+  if (n === 3) {
+    var d = new Date(); d.setDate(d.getDate() + 1);
+    var ad = document.getElementById('apptDate');
+    ad.value = d.toISOString().split('T')[0];
+    ad.min = new Date().toISOString().split('T')[0];
+    loadSlots();
+  }
+  if (n === 5) buildSummary();
+  window.scrollTo(0, 0);
+}
+
+function selDept(el, dept) {
+  document.querySelectorAll('.book-dept').forEach(function(o) { o.classList.remove('sel'); });
+  el.classList.add('sel');
+  S.dept = dept;
+  document.getElementById('next1Btn').disabled = false;
+  var list = document.getElementById('docList');
+  var docArr = DOCTORS[dept] || [];
+  list.innerHTML = docArr.map(function(doc, i) {
+    return '<div class="fc doc-item" data-doc="' + doc + '" style="padding:13px;display:flex;align-items:center;gap:10px;cursor:pointer;">'
+      + '<div style="width:38px;height:38px;border-radius:50%;background:var(--gbg);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;">👨‍⚕️</div>'
+      + '<div><div style="font-weight:600;font-size:13px;color:var(--tx);">' + doc + '</div>'
+      + '<div style="font-size:11px;color:var(--t3);">' + dept + ' · ' + (i === 0 ? 'Available Now' : 'Available') + '</div></div>'
+      + '<span class="badge ' + (i === 1 ? 'by' : 'bg') + '" style="margin-left:auto;">' + (i === 1 ? 'In Session' : 'Available') + '</span>'
+      + '</div>';
+  }).join('');
+  list.querySelectorAll('.doc-item').forEach(function(el) {
+    el.addEventListener('click', function() {
+      list.querySelectorAll('.doc-item').forEach(function(e) { e.style.borderColor = ''; e.style.background = ''; });
+      this.style.borderColor = 'var(--p)'; this.style.background = 'var(--gbg)';
+      S.doc = this.getAttribute('data-doc');
+      document.getElementById('next2Btn').disabled = false;
+    });
+  });
+}
+
+function loadSlots() {
+  S.date = document.getElementById('apptDate').value;
+  var grid = document.getElementById('slotGrid');
+  grid.innerHTML = ALL_SLOTS.map(function(s) {
+    var booked = BKD_SLOTS.indexOf(s) >= 0;
+    return '<div class="ts' + (booked ? ' bk' : '') + '" data-slot="' + s + '">' + s + '</div>';
+  }).join('');
+  grid.querySelectorAll('.ts:not(.bk)').forEach(function(el) {
+    el.addEventListener('click', function() {
+      grid.querySelectorAll('.ts').forEach(function(t) { t.classList.remove('sel'); });
+      this.classList.add('sel');
+      S.slot = this.getAttribute('data-slot');
+      document.getElementById('next3Btn').disabled = false;
+    });
+  });
+}
+
+function buildSummary() {
+  var nm = document.getElementById('ptName').value || '—';
+  var mb = document.getElementById('ptMob').value || '—';
+  var sy = document.getElementById('ptSym').value || '—';
+  document.getElementById('sum1').textContent = S.dept;
+  document.getElementById('sum2').textContent = S.doc;
+  document.getElementById('sum3').textContent = S.date + ' · ' + S.slot;
+  document.getElementById('sum4').textContent = nm;
+  document.getElementById('sum5').textContent = mb;
+  document.getElementById('sum6').textContent = sy;
+}
+
+function confirmBooking() {
+  S.tokCounter++;
+  var dc = (S.dept || 'GEN').substring(0, 4).toUpperCase();
+  var tok = 'OPD-' + dc + '-' + String(S.tokCounter).padStart(4, '0');
+  var qPos = Math.floor(Math.random() * 8) + 3;
+  var wMins = qPos * 6 + Math.floor(Math.random() * 10);
+  var nm = document.getElementById('ptName').value || 'Patient';
+  var mb = document.getElementById('ptMob').value || 'XXXXXXXXXX';
+
+  document.getElementById('cfmToken').textContent = tok;
+  document.getElementById('cfmDetails').innerHTML =
+    '<div class="cgi"><div class="cgil">Queue Slot</div><div class="cgiv">#' + S.tokCounter + '</div></div>' +
+    '<div class="cgi"><div class="cgil">Position</div><div class="cgiv">' + qPos + ' ahead</div></div>' +
+    '<div class="cgi"><div class="cgil">Est. Wait</div><div class="cgiv">~' + wMins + ' mins</div></div>' +
+    '<div class="cgi"><div class="cgil">Department</div><div class="cgiv">' + S.dept + '</div></div>' +
+    '<div class="cgi"><div class="cgil">Doctor</div><div class="cgiv">' + S.doc + '</div></div>' +
+    '<div class="cgi"><div class="cgil">Date & Time</div><div class="cgiv">' + S.date + ' · ' + S.slot + '</div></div>';
+
+  var masked = mb.slice(0, 2) + '••••••' + mb.slice(-2);
+  document.getElementById('smsPreview').innerHTML =
+    '<b>SMS to ' + masked + ':</b><br><br>' +
+    'AROGYAM - Appt Confirmed<br>' +
+    'Token: ' + tok + ' | Slot: #' + S.tokCounter + '<br>' +
+    'Dr: ' + S.doc + '<br>' +
+    'Dept: ' + S.dept + '<br>' +
+    'Date: ' + S.date + ' | Time: ' + S.slot + '<br>' +
+    'Est Wait: ~' + wMins + 'min | Pos: ' + qPos + '<br>' +
+    'Ref: ARG-' + Date.now().toString().slice(-8) + '<br>' +
+    'Please arrive 10 mins early. -Arogyam';
+
+  document.getElementById('heroTok').innerHTML =
+    '<div style="font-size:10px;color:var(--t3);margin-bottom:3px;">YOUR TOKEN</div>' +
+    '<div style="font-family:\'JetBrains Mono\',monospace;font-size:20px;font-weight:700;color:var(--p);">' + tok + '</div>' +
+    '<div style="font-size:11px;color:var(--t3);margin-top:3px;">Position #' + qPos + ' · Est. ' + wMins + 'm wait</div>' +
+    '<button class="bo" style="width:100%;margin-top:8px;font-size:11px;" id="heroTrackBtn2">Track Live →</button>';
+
+  var htb = document.getElementById('heroTrackBtn2');
+  if (htb) htb.addEventListener('click', function() { showPage('Track'); });
+
+  document.getElementById('confirmOv').classList.add('on');
+  toast('Appointment Confirmed!', 'Token ' + tok + ' — SMS sent', '✅', 'suc');
+  setTimeout(function() { toast('📱 SMS Sent', 'Confirmation sent to your mobile', '📱', 'inf'); }, 2000);
+  setTimeout(function() { toast('Reminder Set', '24hr reminder scheduled for ' + S.date, '🔔', 'inf'); }, 4000);
+}
+
+// ── TRACK ──
+function trackQueue() {
+  var val = document.getElementById('trackInput').value.trim();
+  if (!val) { toast('Enter Token', 'Please enter your token number', '⚠️', 'wrn'); return; }
+  document.getElementById('trackResult').style.display = 'block';
+  var qEl = document.getElementById('qTokEl');
+  if (qEl) qEl.textContent = 'Token: ' + val;
+  var tkEl = document.getElementById('trackTok');
+  if (tkEl) tkEl.textContent = val;
+  S.waitSec = 1965;
+  startTimer();
+  toast('Token Found', 'Your live queue status loaded', '✅', 'suc');
+}
+
+function startTimer() {
+  if (S.timerInt) clearInterval(S.timerInt);
+  S.timerInt = setInterval(function() {
+    if (S.waitSec > 0) {
+      S.waitSec--;
+      var m = Math.floor(S.waitSec / 60);
+      var s = S.waitSec % 60;
+      var el = document.getElementById('waitTimerEl');
+      if (el) el.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      if (S.waitSec % 390 === 0) {
+        var qe = document.getElementById('qNumEl');
+        var qs = document.getElementById('qStatusEl');
+        var qa = document.getElementById('qAheadEl');
+        if (qe) {
+          var cq = parseInt(qe.textContent) - 1;
+          if (cq > 0) {
+            qe.textContent = cq;
+            if (qs) qs.textContent = 'You are #' + cq + ' in the queue';
+            if (qa) qa.textContent = Math.max(0, cq - 1);
+            toast('Queue Update', 'You moved up! Now #' + cq + ' in queue', '🔔', 'inf');
+          }
+        }
+      }
+    }
+  }, 1000);
+}
+
+// ── CHATBOT ──
+var CHAT_RESP = {
+  'book': 'To book an appointment:\n1. Click "Book Appointment" in the menu\n2. Select your department\n3. Choose a doctor and time slot\n4. Enter your details and confirm\n\nYou will receive your token number instantly with SMS confirmation!',
+  'doctor': 'Current Doctor Availability:\n\n✅ Dr. Rajesh Sharma — Cardiology (Available)\n✅ Dr. Anil Kulkarni — Orthopaedics (Available)\n✅ Dr. Sunil Patil — General Medicine (Available)\n🟡 Dr. Priya Nair — Neurology (In session)\n❌ Dr. Ravi Kumar — Psychiatry (Unavailable)\n\nWould you like to book with any doctor?',
+  'token': 'To track your queue position:\n\n1. Click "Track Queue" in the menu\n2. Enter your token number (e.g. OPD-CARD-0027)\n3. See your live position and estimated wait time\n\nYou will receive an SMS alert when you are in the top 3!',
+  'opd': 'OPD Timings:\n\n🕘 General OPD: 8:00 AM – 5:00 PM\n❤️ Cardiology: 9:00 AM – 3:00 PM\n🧠 Neurology: 10:00 AM – 2:00 PM\n🦷 Dental: 9:00 AM – 4:00 PM\n🚨 Emergency: Open 24/7',
+  'emergency': '🚨 EMERGENCY HELP:\n\n1. Click the red Emergency button at the top\n2. Fill the emergency form\n3. Get your EMRG-XXXX priority token\n4. Request ambulance in the same form\n\nEmergency Helpline: 108\nHospital Direct: 0712-XXXXXXX',
+  'bed': 'Bed Availability Right Now:\n\n🏥 General Ward: 124 beds free\n❤️ ICU: 8 beds free (of 40)\n👶 NICU: 12 beds free\n🏠 Private Rooms: 34 available\n⚡ Emergency Beds: 3 free\n\nFor bed allocation, contact the admission desk.',
+  'ambulance': '🚑 Ambulance Status:\n\nCurrently Available:\n• MH-ARG-01 (BLS Unit)\n• MH-ARG-03 (BLS Unit)\n• MH-ARG-05 (BLS Unit)\n\nTo request: Go to Availability page.\nEmergency: Call 108 directly.',
+  'default': 'I can help you with:\n📅 Book appointments\n👨‍⚕️ Doctor availability\n🔍 Track your queue token\n🛏️ Bed availability\n🚑 Ambulance service\n🕐 OPD timings\n🚨 Emergency guidance\n\nWhat would you like to know?'
+};
+
+function addChatMsg(text, cls) {
+  var msgs = document.getElementById('chatMsgs');
+  var d = document.createElement('div');
+  d.className = 'msg ' + cls;
+  d.style.whiteSpace = 'pre-line';
+  d.textContent = text;
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  var msgs = document.getElementById('chatMsgs');
+  var d = document.createElement('div');
+  d.className = 'tdots'; d.id = 'typingDots';
+  d.innerHTML = '<span></span><span></span><span></span>';
+  msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+}
+
+function removeTyping() { var t = document.getElementById('typingDots'); if (t && t.parentNode) t.parentNode.removeChild(t); }
+
+function sendChat(msg) {
+  if (!msg) {
+    var inp = document.getElementById('chatInput');
+    msg = inp.value.trim();
+    if (!msg) return;
+    inp.value = '';
+  }
+  addChatMsg(msg, 'usr');
+  showTyping();
+  setTimeout(function() {
+    removeTyping();
+    var lm = msg.toLowerCase();
+    var resp = CHAT_RESP['default'];
+    if (lm.includes('book') || lm.includes('appointment') || lm.includes('schedule')) resp = CHAT_RESP['book'];
+    else if (lm.includes('doctor') || lm.includes('dr.') || lm.includes('available')) resp = CHAT_RESP['doctor'];
+    else if (lm.includes('token') || lm.includes('track') || lm.includes('queue') || lm.includes('wait')) resp = CHAT_RESP['token'];
+    else if (lm.includes('opd') || lm.includes('timing') || lm.includes('hour') || lm.includes('open')) resp = CHAT_RESP['opd'];
+    else if (lm.includes('emergency') || lm.includes('urgent') || lm.includes('critical')) resp = CHAT_RESP['emergency'];
+    else if (lm.includes('bed') || lm.includes('ward') || lm.includes('icu')) resp = CHAT_RESP['bed'];
+    else if (lm.includes('ambulance') || lm.includes('ambulan')) resp = CHAT_RESP['ambulance'];
+    addChatMsg(resp, 'bot');
+  }, 700 + Math.random() * 400);
+}
+
+// ── VOICE ──
+function toggleVoice() {
+  var btn = document.getElementById('voiceBtn');
+  var st = document.getElementById('voiceStatus');
+  if (!S.voiceLis) {
+    S.voiceLis = true; btn.classList.add('lst'); btn.textContent = '🔴'; st.style.display = '';
+    if ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) {
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      var rec = new SR();
+      rec.lang = S.lang === 'hi' ? 'hi-IN' : S.lang === 'mr' ? 'mr-IN' : 'en-IN';
+      rec.onresult = function(e) {
+        var tx = e.results[0][0].transcript;
+        st.textContent = 'Heard: "' + tx + '"';
+        document.getElementById('healthIssue').value = tx;
+        var tl = tx.toLowerCase();
+        var dmap = { 'Cardiology': ['heart','cardiac','chest'], 'General Medicine': ['fever','cold','general'], 'Orthopaedics': ['bone','joint','fracture'], 'Dental': ['tooth','teeth'], 'Neurology': ['brain','headache'], 'Paediatrics': ['child','baby'] };
+        for (var d in dmap) {
+          var words = dmap[d];
+          for (var i = 0; i < words.length; i++) {
+            if (tl.includes(words[i])) {
+              var target = d;
+              document.querySelectorAll('.book-dept').forEach(function(o) {
+                if (o.getAttribute('data-dept') === target) o.click();
+              });
+              toast('Voice Booking', 'Department detected: ' + d, '🎙️', 'suc');
+              break;
+            }
+          }
+        }
+        stopVoice(btn, st);
+      };
+      rec.onerror = function() { st.textContent = 'Not recognized. Try again.'; setTimeout(function() { stopVoice(btn, st); }, 2000); };
+      rec.onend = function() { stopVoice(btn, st); };
+      rec.start();
+    } else {
+      // Demo mode
+      setTimeout(function() {
+        st.textContent = 'Demo: "I have chest pain and breathing difficulty"';
+        document.getElementById('healthIssue').value = 'Chest pain and breathing difficulty';
+        document.querySelectorAll('.book-dept').forEach(function(o) {
+          if (o.getAttribute('data-dept') === 'Cardiology') o.click();
+        });
+        toast('Voice Booking (Demo)', 'Department: Cardiology', '🎙️', 'suc');
+        setTimeout(function() { stopVoice(btn, st); }, 2000);
+      }, 1000);
+    }
+  } else { stopVoice(btn, st); }
+}
+
+function stopVoice(btn, st) {
+  S.voiceLis = false; btn.classList.remove('lst'); btn.textContent = '🎙️';
+  setTimeout(function() { st.style.display = 'none'; }, 3000);
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', function() {
+
+  // Nav
+  document.getElementById('navLogo').addEventListener('click', function() { showPage('Home'); });
+  document.getElementById('navHome').addEventListener('click', function() { showPage('Home'); });
+  document.getElementById('navBook').addEventListener('click', function() { showPage('Book'); });
+  document.getElementById('navTrack').addEventListener('click', function() { showPage('Track'); });
+  document.getElementById('navRes').addEventListener('click', function() { showPage('Res'); });
+  document.getElementById('navAdmin').addEventListener('click', function() { showPage('Admin'); });
+  document.getElementById('navDoc').addEventListener('click', function() { showPage('Doctor'); });
+  document.getElementById('navEmrg').addEventListener('click', function() { document.getElementById('emrgOv').classList.add('on'); });
+  document.getElementById('loginBtn').addEventListener('click', function() { showPage('Auth'); });
+
+  // Hero buttons
+  document.getElementById('hBook').addEventListener('click', function() { showPage('Book'); });
+  document.getElementById('hEmrg').addEventListener('click', function() { document.getElementById('emrgOv').classList.add('on'); });
+  document.getElementById('hTrack').addEventListener('click', function() { showPage('Track'); });
+  document.getElementById('heroBookBtn').addEventListener('click', function() { showPage('Book'); });
+
+  // Feature cards
+  document.getElementById('fc1').addEventListener('click', function() { showPage('Book'); });
+  document.getElementById('fc2').addEventListener('click', function() { showPage('Res'); });
+  document.getElementById('fc3').addEventListener('click', function() { showPage('Track'); });
+  document.getElementById('fc5').addEventListener('click', function() { showPage('Admin'); });
+
+  // Department cards (home)
+  document.querySelectorAll('.dept-card').forEach(function(el) {
+    el.addEventListener('click', function() {
+      var dept = this.getAttribute('data-dept');
+      showPage('Book');
+      setTimeout(function() {
+        document.querySelectorAll('.book-dept').forEach(function(o) {
+          if (o.getAttribute('data-dept') === dept) o.click();
+        });
+      }, 100);
+    });
+  });
+  document.getElementById('emrgCard').addEventListener('click', function() { document.getElementById('emrgOv').classList.add('on'); });
+
+  // Language
+  document.getElementById('lbEn').addEventListener('click', function() { setLang('en'); });
+  document.getElementById('lbHi').addEventListener('click', function() { setLang('hi'); });
+  document.getElementById('lbMr').addEventListener('click', function() { setLang('mr'); });
+
+  // Auth
+  setupAuth();
+
+  // Booking steps
+  document.querySelectorAll('.book-dept').forEach(function(el) {
+    el.addEventListener('click', function() { selDept(this, this.getAttribute('data-dept')); });
+  });
+  document.getElementById('emrgBookBtn').addEventListener('click', function() { document.getElementById('emrgOv').classList.add('on'); });
+  document.getElementById('next1Btn').addEventListener('click', function() { goStep(2); });
+  document.getElementById('back2Btn').addEventListener('click', function() { goStep(1); });
+  document.getElementById('next2Btn').addEventListener('click', function() { goStep(3); });
+  document.getElementById('back3Btn').addEventListener('click', function() { goStep(2); });
+  document.getElementById('apptDate').addEventListener('change', loadSlots);
+  document.getElementById('next3Btn').addEventListener('click', function() { goStep(4); });
+  document.getElementById('back4Btn').addEventListener('click', function() { goStep(3); });
+  document.getElementById('next4Btn').addEventListener('click', function() { goStep(5); });
+  document.getElementById('back5Btn').addEventListener('click', function() { goStep(4); });
+  document.getElementById('confirmBtn').addEventListener('click', confirmBooking);
+
+  // Radio groups
+  ['g1','lg','gp','np','et'].forEach(setupRadioGroup);
+
+  // Track
+  document.getElementById('trackBtn').addEventListener('click', trackQueue);
+  document.getElementById('trackInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') trackQueue(); });
+
+  // Emergency overlay
+  document.getElementById('closeEmrg').addEventListener('click', function() { document.getElementById('emrgOv').classList.remove('on'); });
+  document.getElementById('bookEmrgBtn').addEventListener('click', function() {
+    var tok = 'EMRG-' + String(Math.floor(Math.random() * 9000) + 1000);
+    var amb = document.getElementById('emAmb').checked;
+    document.getElementById('emrgOv').classList.remove('on');
+    toast('EMERGENCY SLOT BOOKED', 'Token: ' + tok + ' · Priority · Staff alerted', '🚨', 'err');
+    if (amb) setTimeout(function() { toast('Ambulance Dispatched', 'MH-ARG-01 dispatched. ETA: 8 minutes', '🚑', 'inf'); }, 1500);
+  });
+
+  // Confirm overlay
+  document.getElementById('closeConfirm').addEventListener('click', function() { document.getElementById('confirmOv').classList.remove('on'); });
+  document.getElementById('cfmTrackBtn').addEventListener('click', function() { document.getElementById('confirmOv').classList.remove('on'); showPage('Track'); });
+  document.getElementById('cfmHomeBtn').addEventListener('click', function() { document.getElementById('confirmOv').classList.remove('on'); showPage('Home'); });
+
+  // Ambulance buttons
+  document.querySelectorAll('[data-amb]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var id = this.getAttribute('data-amb');
+      toast('Ambulance Requested', id + ' dispatched. ETA: 10-15 mins. Driver will call you.', '🚑', 'inf');
+    });
+  });
+
+  // Admin
+  document.getElementById('broadcastBtn').addEventListener('click', function() { toast('Broadcast Sent', 'Announcement sent to all patients', '📢', 'inf'); });
+  document.getElementById('adminHomeBtn').addEventListener('click', function() { showPage('Home'); });
+  document.getElementById('emrgAlertBtn').addEventListener('click', function() { toast('EMERGENCY ALERT', 'All emergency staff notified immediately', '🚨', 'err'); });
+  document.getElementById('apptSearch').addEventListener('input', function() {
+    var v = this.value.toLowerCase();
+    document.querySelectorAll('#apptTableBody tr').forEach(function(r) { r.style.display = r.textContent.toLowerCase().includes(v) ? '' : 'none'; });
+  });
+  document.getElementById('exportBtn').addEventListener('click', function() { toast('Exporting', 'Downloading appointments as CSV', '📁', 'inf'); });
+  document.querySelectorAll('[data-call]').forEach(function(btn) {
+    btn.addEventListener('click', function() { toast('Patient Called', this.getAttribute('data-call') + ' has been notified', '📞', 'suc'); });
+  });
+
+  // Doctor portal
+  document.getElementById('avToggle').addEventListener('click', function() {
+    this.classList.toggle('on');
+    var on = this.classList.contains('on');
+    document.getElementById('avLabel').textContent = on ? 'Currently Available' : 'Currently Unavailable';
+    toast('Status Updated', on ? 'You are now Available' : 'You are now Unavailable', on ? '✅' : '⏸️', on ? 'suc' : 'wrn');
+  });
+  document.getElementById('saveSchedBtn').addEventListener('click', function() { toast('Settings Saved', 'Schedule updated successfully', '✅', 'suc'); });
+  document.getElementById('doneBtn').addEventListener('click', function() { toast('Consultation Done', 'Patient marked as completed', '✅', 'suc'); });
+  document.getElementById('callNextBtn').addEventListener('click', function() { toast('Patient Called', 'Sanjay Mehta notified to come in', '📞', 'suc'); });
+
+  // Voice
+  document.getElementById('voiceBtn').addEventListener('click', toggleVoice);
+
+  // Chatbot
+  document.getElementById('chatFab').addEventListener('click', function() {
+    S.chatOpen = !S.chatOpen;
+    document.getElementById('chatWin').classList.toggle('on', S.chatOpen);
+    if (S.chatOpen && document.getElementById('chatMsgs').children.length === 0) {
+      addChatMsg('Namaste! I am the Arogyam AI Assistant.\n\nI can help you book appointments, check doctor availability, track your queue, and answer all hospital queries.\n\nHow can I help you today?', 'bot');
+    }
+  });
+  document.getElementById('chatClose').addEventListener('click', function() { S.chatOpen = false; document.getElementById('chatWin').classList.remove('on'); });
+  document.getElementById('chatSend').addEventListener('click', function() { sendChat(); });
+  document.getElementById('chatInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') sendChat(); });
+  document.querySelectorAll('.cqb').forEach(function(btn) {
+    btn.addEventListener('click', function() { sendChat(this.getAttribute('data-q')); });
+  });
+
+  // Set booking date
+  var ad = document.getElementById('apptDate');
+  if (ad) { var d = new Date(); d.setDate(d.getDate() + 1); ad.value = d.toISOString().split('T')[0]; ad.min = new Date().toISOString().split('T')[0]; }
+
+  // Welcome
+  setTimeout(function() { toast('Welcome to Arogyam', 'Smart hospital system. Book appointments instantly!', '🌿', 'suc'); }, 1000);
+  setTimeout(function() { toast('Tip', 'Try the voice button on the booking page!', '💡', 'inf'); }, 7000);
+
+  // Live counter animation
+  var cnt = 12000;
+  setInterval(function() {
+    cnt += Math.floor(Math.random() * 20 + 5);
+    if (cnt > 12999) cnt = 12847;
+    var el = document.getElementById('statPat');
+    if (el) el.textContent = cnt.toLocaleString('en-IN');
+  }, 3000);
+
+  // Admin counter
+  setInterval(function() {
+    var el = document.getElementById('admCount');
+    if (el && Math.random() > 0.75) el.textContent = parseInt(el.textContent) + 1;
+  }, 9000);
+
+});
+
+})();
+</script>
+</body>
+</html>
